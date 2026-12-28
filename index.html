@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b1c">
+<title>Geometry Dash: Skeletal Shenanigans</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--ink:#f7f6ff;--muted:#a9accb;--cyan:#53f3e8;--pink:#ff63a9;--gold:#ffda69}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090b1c;color:var(--ink);font-family:'Space Grotesk',sans-serif}body{display:grid;place-items:center;padding:20px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#20234d 0%,#0a0c1e 58%,#070814 100%)}
+.game-shell{width:min(1120px,100%);position:relative}.masthead{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px}.brand{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b9bddb}.brand b{color:var(--cyan)}.sound-btn{border:1px solid #44476b;background:#141630;color:#cdd0ec;border-radius:20px;padding:8px 13px;font:700 11px 'Space Mono',monospace;letter-spacing:.08em;cursor:pointer}.sound-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.stage{position:relative;overflow:hidden;border:1px solid #4b4d79;border-radius:16px;background:#11132b;box-shadow:0 22px 90px #0009,0 0 42px #6263ff18;aspect-ratio:16/9}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:15px;box-shadow:inset 0 0 60px #060711a6,inset 0 0 0 1px #fff1}.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.top-hud{position:absolute;z-index:2;left:22px;right:22px;top:17px;display:flex;align-items:center;gap:14px;pointer-events:none;text-shadow:0 2px 6px #000}.level-label{font:700 10px 'Space Mono',monospace;letter-spacing:.13em;color:#d4d7f0;white-space:nowrap}.progress{height:7px;flex:1;background:#171932;border:1px solid #5b5c82;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6e70ff,#50f0df);box-shadow:0 0 12px #61f5e7;transition:width .12s}.lives{font:700 11px 'Space Mono',monospace;color:#ff8db8;white-space:nowrap}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;z-index:4;padding:22px;background:linear-gradient(110deg,#090b1ce8,#11132bbf 68%,#10112ddd);text-align:center;transition:opacity .25s}.overlay.hidden{opacity:0;pointer-events:none}.card{width:min(500px,92%);padding:25px 20px 21px;border:1px solid #6c6d9a;border-radius:16px;background:#11142beF;box-shadow:0 16px 70px #0009,0 0 35px #8084ff18;position:relative}.eyebrow{margin:0 0 12px;color:var(--cyan);font:700 10px 'Space Mono',monospace;letter-spacing:.24em;text-transform:uppercase}.card h1{margin:0;font-size:clamp(28px,5vw,47px);line-height:.98;letter-spacing:-.055em}.card h1 span{display:block;color:var(--gold);font-size:.77em;margin-top:8px}.lede{max-width:385px;margin:17px auto 19px;color:#c5c7e1;font-size:14px;line-height:1.55}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}.keycap{padding:7px 10px;border:1px solid #555778;background:#20223e;border-radius:7px;color:#ebedff;font:700 10px 'Space Mono',monospace}.keycap em{font-style:normal;color:var(--cyan)}.main-btn{border:0;border-radius:9px;padding:13px 28px;background:linear-gradient(115deg,#69f6e5,#b6ffbd);color:#10162c;font:700 13px 'Space Mono',monospace;letter-spacing:.1em;cursor:pointer;box-shadow:0 6px 24px #4bf3dc55;transition:transform .15s,filter .15s}.main-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.footnote{font:10px 'Space Mono',monospace;letter-spacing:.05em;color:#9195b8;margin:13px 0 0}.bottomline{display:flex;justify-content:space-between;padding:11px 5px 0;color:#969ab9;font:10px 'Space Mono',monospace;letter-spacing:.09em}.bottomline strong{color:#d8daf0;font-weight:400}.mobile-hint{display:none}
+@media(max-width:700px){body{padding:10px}.masthead{margin-bottom:8px}.stage{border-radius:11px}.top-hud{top:10px;left:12px;right:12px;gap:8px}.level-label{font-size:8px}.lives{font-size:9px}.bottomline{font-size:8px}.card{padding:17px 14px}.lede{font-size:12px;margin:12px auto}.controls{margin-bottom:13px}.mobile-hint{display:inline}.keyboard-hint{display:none}}
+</style>
+</head>
+<body>
+<main class="game-shell">
+  <header class="masthead"><div class="brand"><b>◆</b> NIGHTSHIFT ARCADE <span style="color:#676b8b">/ ONE LEVEL ONLY</span></div><button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♫ SOUND ON</button></header>
+  <section class="stage" aria-label="Skeletal Shenanigans game">
+    <canvas id="game" width="960" height="540" aria-label="Game canvas"></canvas>
+    <div class="top-hud"><span class="level-label">01 / SKELETAL SHENANIGANS</span><div class="progress"><i id="progress"></i></div><span class="lives" id="lives">♥ ♥ ♥</span></div>
+    <div class="overlay" id="overlay">
+      <div class="card"><p class="eyebrow" id="eyebrow">A spooky one-level adventure</p><h1 id="title">SKELETAL<span>SHENANIGANS</span></h1><p class="lede" id="lede">A royal skeleton has your diamond. Fly through the haunted hall, follow the bat into the cave, and bring it home.</p><div class="controls"><span class="keycap"><em>HOLD</em> / SPACE · FLY UP</span><span class="keycap"><em>RELEASE</em> · FALL</span><span class="keycap mobile-hint"><em>TOUCH</em> · JUMP</span><span class="keycap keyboard-hint"><em>↑ / W</em> · CUBE JUMP</span></div><button class="main-btn" id="mainBtn">PLAY LEVEL&nbsp; →</button><p class="footnote" id="footnote">DODGE THE FIREBALLS. TRUST NO BAT.</p></div>
+    </div>
+  </section>
+  <footer class="bottomline"><span><strong>ONE LEVEL</strong> · HAUNTED HALL → MOONLIT CAVE</span><span id="sectionName">READY?</span></footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
