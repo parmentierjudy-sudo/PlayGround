@@ -32,9 +32,19 @@ let player={x:210,y:270,vy:0,mode:'ship',angle:0,blink:0};
 let hazards=[], particles=[], stars=[], eventStep=0, cubeJumps=0, batCaught=false, diamond=true;
 for(let i=0;i<100;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.7,a:.2+Math.random()*.65,s:.15+Math.random()*.75});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function startGame(){ state='playing';phaseIndex=0;phaseTime=0;elapsed=0;score=0;lives=3;invulnerable=0;hold=false;hazards=[];particles=[];cubeJumps=0;batCaught=false;diamond=true;player={x:210,y:270,vy:0,mode:'ship',angle:0,blink:0};eventStep=0;overlay.classList.add('hidden');playTone(480,.08); }
+function startGame(event){
+  if(event) event.preventDefault();
+  state='playing'; phaseIndex=0; phaseTime=0; elapsed=0; score=0; lives=3; invulnerable=0; hold=false;
+  hazards=[]; particles=[]; cubeJumps=0; batCaught=false; diamond=true; eventStep=0;
+  player={x:210,y:270,vy:0,mode:'ship',angle:0,blink:0};
+  overlay.classList.add('hidden');
+  progressEl.style.width='0%'; livesEl.textContent='♥ ♥ ♥'; sectionEl.textContent=phases[0].name;
+  if(audio && audio.state==='suspended') audio.resume().catch(()=>{});
+  playTone(480,.08);
+}
 function setOverlay(kind){ state=kind;overlay.classList.remove('hidden'); if(kind==='dead'){eyebrowEl.textContent='THE HAUNTED HALL CLAIMS ANOTHER';titleEl.innerHTML='NICE TRY<span>BACK TO THE BEGINNING</span>';ledeEl.textContent='The skeletons have unfinished business. Give it another go and reclaim that diamond.';mainBtn.textContent='TRY AGAIN  ↻';footnoteEl.textContent='TIP: SHORT FLAPS GIVE YOU MORE CONTROL.';} else if(kind==='win'){eyebrowEl.textContent='DIAMOND RECOVERED';titleEl.innerHTML='CAVE CLEARED<span>YOU BEAT THE BONE KING</span>';ledeEl.textContent='The bat is grounded, the diamond is yours, and the skeletons are definitely not invited home.';mainBtn.textContent='PLAY AGAIN  ↻';footnoteEl.textContent='LEVEL COMPLETE · A+ BONE DODGING'; } }
 mainBtn.addEventListener('click',startGame);
+mainBtn.addEventListener('pointerdown',e=>e.stopPropagation(),{passive:true});
 document.querySelector('#soundBtn').addEventListener('click',()=>{soundOn=!soundOn;document.querySelector('#soundBtn').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';});
 function playTone(freq=400,dur=.08,type='sine'){ if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur);}catch(e){} }
 function setHold(v){hold=v;if(state==='playing'&&player.mode==='cube'&&v&&!setHold.wasDown){jump();}setHold.wasDown=v;}
